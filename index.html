@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Notes App</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #notesList div {
+      background: #f0f0f0;
+      padding: 10px;
+      margin: 5px 0;
+    }
+    button { margin-left: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Student Notes App</h2>
+
+  <input id="noteInput" type="text" placeholder="Enter note">
+  <button onclick="addNote()">Add Note</button>
+
+  <h3>Saved Notes:</h3>
+  <div id="notesList"></div>
+
+  <script>
+    let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+    function displayNotes() {
+      let container = document.getElementById("notesList");
+      container.innerHTML = "";
+      notes.forEach((note, index) => {
+        container.innerHTML += `
+          <div>
+            ${note}
+            <button onclick="editNote(${index})">Edit</button>
+            <button onclick="deleteNote(${index})">Delete</button>
+          </div>`;
+      });
+    }
+
+    function addNote() {
+      let text = document.getElementById("noteInput").value;
+      if (text === "") return;
+      notes.push(text);
+      localStorage.setItem("notes", JSON.stringify(notes));
+      document.getElementById("noteInput").value = "";
+      displayNotes();
+    }
+
+    function deleteNote(i) {
+      notes.splice(i, 1);
+      localStorage.setItem("notes", JSON.stringify(notes));
+      displayNotes();
+    }
+
+    function editNote(i) {
+      let newText = prompt("Edit note:", notes[i]);
+      if (newText !== null) {
+        notes[i] = newText;
+        localStorage.setItem("notes", JSON.stringify(notes));
+        displayNotes();
+      }
+    }
+
+    displayNotes();
+  </script>
+
+</body>
+</html>
